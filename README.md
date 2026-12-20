@@ -39,7 +39,7 @@ teleoperation -> dataset -> training -> checkpoint -> inference -> rollout -> ev
 | [数据采集协议](docs/data-collection-protocol.md) | 任务定义、硬件配置、数据格式、episode 语义、DAgger 流程和质检 |
 | [采集与实验日志](docs/collect-log.md) | 按时间记录数据版本、评测、回归和决策 |
 | [实验记录](docs/experiment-log.md) | v3 / v4 / v5 数据迭代、失败模式、场景漂移和视频证据清单 |
-| [Smoke Test 与控制循环](docs/smoke-test.md) | smoke test、控制循环、当前 dry-run 和延迟说明 |
+| [Smoke Test 与控制循环](docs/smoke-test.md) | smoke test、控制循环、软件 smoke test 和延迟说明 |
 | [下一步路线](docs/roadmap.md) | 统计、失败模式、泛化和自动化计划 |
 | [项目指南](docs/project-guide.md) | 项目概述、关键模块、使用步骤、常见问题和边界 |
 | [回归报告](docs/regression_v4_to_v5.md) | v4 → v5 回归对比和场景指纹校验 |
@@ -126,8 +126,8 @@ python scripts/deploy/align-cube.py
 # 在线评测
 python scripts/eval/eval_live.py --ckpt <policy-dir> --dataset <dataset-repo> --n 20
 
-# 先 dry-run 部署安全门控
-python scripts/deploy/safe_deploy.py --ckpt <policy-dir> --dataset <dataset-repo> --dry-run
+# 先做不运动的 smoke test
+python scripts/deploy/safe_deploy.py --ckpt <policy-dir> --dataset <dataset-repo> --smoke-test
 
 # 真机部署
 python scripts/deploy/safe_deploy.py --ckpt <policy-dir> --dataset <dataset-repo> --home --check-cube
@@ -170,7 +170,7 @@ python scripts/eval/make_test_report.py
 3. 针对夹持稳定性做第三轮定向纠错。
 4. 增加物体位置、光照、背景和相机视角变化测试。
 5. 改进自动成功判定，并在第二个操作任务上验证数据闭环。
-6. 补充成功 / 失败 rollout 视频和 live smoke test 延迟记录。
+6. 上传成功 / 失败 rollout 视频和 live smoke test 延迟记录。
 
 ## 许可证
 

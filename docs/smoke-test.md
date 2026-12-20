@@ -44,13 +44,13 @@ Smoke test 不回答：
 
 ## 3. 当前仓库的 smoke test
 
-### 3.1 Dry-run
+### 3.1 Smoke test（不运动）
 
 ```bash
 python scripts/deploy/safe_deploy.py \
   --ckpt <policy-dir> \
   --dataset <dataset-repo> \
-  --dry-run
+  --smoke-test
 ```
 
 检查内容：
@@ -78,14 +78,14 @@ python scripts/deploy/safe_deploy.py \
 - 相机画面、预处理和动作下发链路稳定。
 - 工作区清空，手边有断电方式。
 
-### 3.3 2026-12-20 dry-run 记录
+### 3.3 2026-12-20 smoke test 记录（不运动）
 
 - 环境：LeRobot 0.7.0，PyTorch 2.15.0+cu132，CUDA 可用。
 - 设备：`/dev/ttyACM0`、`/dev/ttyACM1`，前置和腕部相机软链接存在。
 - 模型：v5 checkpoint（`outputs/train/v5_2310/checkpoints/012000/pretrained_model`）。
 - 数据集：`Triz1/so101_v5`。
-- 结果：策略权重加载成功，相机和机械臂连接成功，读取当前姿态，输出 6 维动作；首步触发 26.0 → 12.0 的单步限幅；3 秒内执行 83 步；dry-run 下机械臂不运动。
-- 注意：dry-run 每步打印动作，83 步 / 3 秒约 28 Hz 不是干净的控制循环 benchmark；live smoke 的 wall Hz 已记录，p50 / p90 / p99 仍待补。
+- 结果：策略权重加载成功，相机和机械臂连接成功，读取当前姿态，输出 6 维动作；首步触发 26.0 → 12.0 的单步限幅；3 秒内执行 83 步；smoke test 下机械臂不运动。
+- 注意：smoke test 每步打印动作，83 步 / 3 秒约 28 Hz 不是干净的控制循环 benchmark；live smoke 的 wall Hz 已记录，p50 / p90 / p99 仍待补。
 
 ### 3.4 2026-12-20 live smoke 记录
 
@@ -121,7 +121,7 @@ python scripts/deploy/safe_deploy.py \
 ## 5. 安全说明
 
 - 机器人没有硬件急停；软件门控不能替代安全认证。
-- 先 dry-run，再短时间真机运行。
+- 先做不运动的 smoke test，再短时间真机运行。
 - 清空工作区，避免夹爪路径上有障碍。
 - 保持手边有断电方式。
 - 出现异常动作、关节越界或 NaN 时立即停止。

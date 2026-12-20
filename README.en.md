@@ -39,7 +39,7 @@ The task is to grasp a yellow cube and place it into a paper box. The project fo
 | [Data collection protocol](docs/data-collection-protocol.md) | Task definition, hardware, data format, episode semantics, DAgger flow, and quality checks |
 | [Collection and experiment log](docs/collect-log.md) | Chronological record of data versions, evaluation, regression, and decisions |
 | [Experiment log](docs/experiment-log.md) | v3 / v4 / v5 data iterations, failure modes, scene drift, and video evidence checklist |
-| [Smoke test and control loop](docs/smoke-test.md) | Smoke test, control loop, current dry-run, and latency notes |
+| [Smoke test and control loop](docs/smoke-test.md) | Smoke test, control loop, no-motion smoke test, and latency notes |
 | [Roadmap](docs/roadmap.md) | Statistics, failure modes, generalization, and automation plan |
 | [Project guide](docs/project-guide.md) | Project overview, key modules, workflow, FAQ, and boundaries |
 | [Regression report](docs/regression_v4_to_v5.md) | v4-to-v5 regression comparison and scene fingerprint check |
@@ -126,8 +126,8 @@ python scripts/deploy/align-cube.py
 # Online evaluation
 python scripts/eval/eval_live.py --ckpt <policy-dir> --dataset <dataset-repo> --n 20
 
-# Dry-run the deployment safety gate first
-python scripts/deploy/safe_deploy.py --ckpt <policy-dir> --dataset <dataset-repo> --dry-run
+# Run a no-motion smoke test first
+python scripts/deploy/safe_deploy.py --ckpt <policy-dir> --dataset <dataset-repo> --smoke-test
 
 # Real deployment
 python scripts/deploy/safe_deploy.py --ckpt <policy-dir> --dataset <dataset-repo> --home --check-cube
@@ -170,7 +170,7 @@ Example workflows:
 3. Run a third targeted correction round for grip stability.
 4. Add object position, lighting, background, and camera-view variations.
 5. Improve automatic success detection and validate the data loop on a second manipulation task.
-6. Add success / failure rollout videos and live smoke test latency records.
+6. Upload success / failure rollout videos and live smoke test latency records.
 
 ## License
 

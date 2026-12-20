@@ -58,7 +58,8 @@ def main() -> None:
     ap.add_argument("--check-cube", action="store_true")
     ap.add_argument("--cube-max-offset", type=float, default=30.0)
     ap.add_argument("--max-step", type=float, default=MAX_STEP)
-    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--smoke-test", "--dry-run", dest="smoke_test", action="store_true",
+                    help="加载策略并输出动作，不驱动机械臂（--dry-run 为兼容别名）")
     args = ap.parse_args()
 
     # ---- 策略 ----
@@ -195,7 +196,7 @@ def main() -> None:
                 print(f"  t={frames/FPS:4.1f}s  cmd lift={a[1]:7.1f} elbow={a[2]:6.1f} grip={a[5]:5.1f}"
                       f" | now lift={previous[1]:7.1f}")
 
-            if not args.dry_run:
+            if not args.smoke_test:
                 robot.send_action({f"{n}.pos": float(v) for n, v in zip(JOINTS, a)})
             previous = a
             frames += 1

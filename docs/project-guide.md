@@ -70,7 +70,7 @@ SO-101 是一个低成本机械臂的模仿学习项目，任务是抓取黄色�
 相机标定
 -> 方块对位
 -> 评测基线
--> dry-run 安全门控
+-> smoke test 安全门控
 -> 真机部署
 -> DAgger 采集
 -> LeRobot 训练
@@ -84,7 +84,7 @@ SO-101 是一个低成本机械臂的模仿学习项目，任务是抓取黄色�
 python scripts/calibrate/auto_calib.py --cam front --seconds 90
 python scripts/deploy/align-cube.py
 python scripts/eval/eval_live.py --ckpt <policy-dir> --dataset <dataset-repo> --n 20
-python scripts/deploy/safe_deploy.py --ckpt <policy-dir> --dataset <dataset-repo> --dry-run
+python scripts/deploy/safe_deploy.py --ckpt <policy-dir> --dataset <dataset-repo> --smoke-test
 python scripts/collect/dagger_v2.py --keys --ckpt <policy-dir> --ref-dataset <dataset-repo> --out <new-dataset-repo>
 python scripts/eval/regress.py run --ckpt <policy-dir> --label v5 --n 20 --seconds 25
 python scripts/eval/make_test_report.py

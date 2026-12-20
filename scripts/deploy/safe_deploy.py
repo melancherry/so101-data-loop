@@ -7,12 +7,12 @@ command before it reaches the servos:
 
   * joint command stays inside +-LIMIT (normalised units)
   * no single step moves a joint more than MAX_STEP
-  * optional dry run that prints actions without moving the arm
+  * optional smoke test that prints actions without moving the arm
 
 Any violation disconnects the robot, which releases servo torque, and exits.
 
 Usage:
-    python safe_deploy.py --ckpt <policy dir> --dataset <repo id> [--dry-run]
+    python safe_deploy.py --ckpt <policy dir> --dataset <repo id> [--smoke-test]
 """
 from __future__ import annotations
 
@@ -67,7 +67,8 @@ def main() -> None:
     ap.add_argument("--front", default=os.path.join(REPO_ROOT, "camera-front"))
     ap.add_argument("--wrist", default=os.path.join(REPO_ROOT, "camera-wrist"))
     ap.add_argument("--seconds", type=float, default=60.0)  # 默认 60 秒，策略执行比演示慢
-    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--smoke-test", "--dry-run", dest="smoke_test", action="store_true",
+                    help="加载策略并输出动作，不驱动机械臂（--dry-run 为兼容别名）")
     ap.add_argument("--video", default="", help="把 front 相机画面录成 mp4")
     ap.add_argument("--home", action="store_true", help="先回到训练起始姿态再跑")
     ap.add_argument("--check-cube", action="store_true", help="开始前检查方块是否在训练位置")
@@ -181,7 +182,7 @@ def main() -> None:
                 print(f"  t={frames/30:4.1f}s  cmd lift={a[1]:7.1f} elbow={a[2]:6.1f} grip={a[5]:5.1f}"
                       f"  | now lift={previous[1]:7.1f} grip={previous[5]:5.1f}")
 
-            if args.dry_run:
+            if args.smoke_test:
                 print("action:", np.round(a, 1).tolist())
             else:
                 robot.send_action({f"{n}.pos": float(v) for n, v in zip(JOINTS, a)})
