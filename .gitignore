@@ -1,0 +1,36 @@
+# Local evidence and private materials
+outputs/
+runs/
+eval-frames/
+videos/
+data/
+datasets/
+models/
+checkpoints/
+
+# Local camera links
+camera-front
+camera-wrist
+
+# Generated report artifacts
+docs/*.docx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Large media and archives
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.zip
+*.7z
+*.rar
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

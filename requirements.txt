@@ -1,0 +1,7 @@
+lerobot==0.7.0
+numpy
+opencv-python
+torch
+pandas
+python-docx
+Pillow
