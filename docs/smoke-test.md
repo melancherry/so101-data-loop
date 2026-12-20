@@ -112,4 +112,4 @@ python scripts/deploy/safe_deploy.py \
 - [数据采集协议](data-collection-protocol.md)
 - [实验记录](experiment-log.md)
 - [项目报告](project-report.md)
-- [面试口径](interview-guide.md)
+- [项目指南](project-guide.md)

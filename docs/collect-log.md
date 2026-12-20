@@ -35,7 +35,7 @@
 
 - 代码按 `scripts/calibrate`、`scripts/collect`、`scripts/deploy`、`scripts/eval`、`scripts/train` 分组。
 - 标定文件移到 `configs/calibration/`。
-- 新增 `docs/project-report.md`、`docs/data-collection-protocol.md`、`docs/experiment-log.md`、`docs/roadmap.md`、`docs/interview-guide.md`、`docs/smoke-test.md`。
+- 新增 `docs/project-report.md`、`docs/data-collection-protocol.md`、`docs/experiment-log.md`、`docs/roadmap.md`、`docs/project-guide.md`、`docs/smoke-test.md`。
 - README 增加项目材料表、模型路线、目录结构、快速开始和下一步。
 - 数据、模型权重、训练产物和视频仍不进入代码仓库。
 

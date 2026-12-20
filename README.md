@@ -41,7 +41,7 @@ teleoperation -> dataset -> training -> checkpoint -> inference -> rollout -> ev
 | [实验记录](docs/experiment-log.md) | v3 / v4 / v5 数据迭代、失败模式、场景漂移和视频证据清单 |
 | [Smoke Test 与控制循环](docs/smoke-test.md) | smoke test、控制循环、当前 dry-run 和延迟说明 |
 | [下一步路线](docs/roadmap.md) | 统计、失败模式、泛化和自动化计划 |
-| [面试口径](docs/interview-guide.md) | 30 秒讲法、项目边界、常见问题和避免说法 |
+| [项目指南](docs/project-guide.md) | 项目概述、关键模块、使用步骤、常见问题和边界 |
 | [回归报告](docs/regression_v4_to_v5.md) | v4 → v5 回归对比和场景指纹校验 |
 | [测试报告 PDF](docs/SO101_test_report.pdf) | 7 页测试报告，含环境、用例、失败模式、缺陷和风险清单 |
 | [标定说明](configs/calibration/README.md) | SO-101 主从臂标定示例和恢复方法 |
@@ -82,7 +82,7 @@ teleoperation -> dataset -> training -> checkpoint -> inference -> rollout -> ev
     ├── experiment-log.md
     ├── smoke-test.md
     ├── roadmap.md
-    ├── interview-guide.md
+    ├── project-guide.md
     ├── regression_v4_to_v5.md
     └── SO101_test_report.pdf
 ```

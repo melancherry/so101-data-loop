@@ -41,7 +41,7 @@ The task is to grasp a yellow cube and place it into a paper box. The project fo
 | [Experiment log](docs/experiment-log.md) | v3 / v4 / v5 data iterations, failure modes, scene drift, and video evidence checklist |
 | [Smoke test and control loop](docs/smoke-test.md) | Smoke test, control loop, current dry-run, and latency notes |
 | [Roadmap](docs/roadmap.md) | Statistics, failure modes, generalization, and automation plan |
-| [Interview guide](docs/interview-guide.md) | 30-second pitch, boundaries, common questions, and statements to avoid |
+| [Project guide](docs/project-guide.md) | Project overview, key modules, workflow, FAQ, and boundaries |
 | [Regression report](docs/regression_v4_to_v5.md) | v4-to-v5 regression comparison and scene fingerprint check |
 | [Test report PDF](docs/SO101_test_report.pdf) | 7-page report with environment, test cases, failure modes, defects, and risks |
 | [Calibration note](configs/calibration/README.md) | SO-101 leader/follower calibration examples and restore steps |
@@ -82,7 +82,7 @@ The task is to grasp a yellow cube and place it into a paper box. The project fo
     ├── experiment-log.md
     ├── smoke-test.md
     ├── roadmap.md
-    ├── interview-guide.md
+    ├── project-guide.md
     ├── regression_v4_to_v5.md
     └── SO101_test_report.pdf
 ```
