@@ -35,7 +35,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fi
 JOINTS = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper")
 
 LIMIT = 165.0      # 训练数据最大 146，留出余量；超过说明策略发散
-MAX_STEP = 25.0    # 训练数据单步最大 8.4，25 能拦住真正的跳变
+MAX_STEP = 12.0    # 与测试报告的单步 12° 限幅一致；训练数据单步最大 8.4
 FPS = 30
 
 

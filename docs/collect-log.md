@@ -44,9 +44,10 @@
 - 环境：LeRobot 0.7.0，PyTorch 2.15.0+cu132，CUDA 可用。
 - 设备：`/dev/ttyACM0`、`/dev/ttyACM1`，前置和腕部相机软链接存在。
 - 模型：v5 checkpoint；数据集：`Triz1/so101_v5`。
-- 结果：策略加载、相机连接、机械臂连接、观测读取和动作输出均成功；首步触发 28.5 → 25.0 单步限幅；3 秒内执行 78 步；dry-run 不驱动机械臂。
+- 结果：策略加载、相机连接、机械臂连接、观测读取和动作输出均成功；首步触发 26.0 → 12.0 单步限幅；3 秒内执行 83 步；dry-run 不驱动机械臂。
 - 修复：`safe_deploy.py` 中局部 `import os` 遮蔽模块级 `os`，导致启动时报 `UnboundLocalError`；已改为使用模块级 `os`。
-- 说明：dry-run 每步打印动作，78 步 / 3 秒约 26 Hz 不是完整控制循环 benchmark；live smoke 仍需记录 wall Hz 和延迟分位数。
+- 安全默认值：`safe_deploy.py` 的单步限幅默认值从 25° 改为 12°，与报告中的单步 12° 限幅一致。
+- 说明：dry-run 每步打印动作，83 步 / 3 秒约 28 Hz 不是完整控制循环 benchmark；live smoke 仍需记录 wall Hz 和延迟分位数。
 
 ## 待补
 
