@@ -78,7 +78,16 @@ python scripts/deploy/safe_deploy.py \
 - 相机画面、预处理和动作下发链路稳定。
 - 工作区清空，手边有断电方式。
 
-### 3.3 与正式评测的区别
+### 3.3 2026-12-20 dry-run 记录
+
+- 环境：LeRobot 0.7.0，PyTorch 2.15.0+cu132，CUDA 可用。
+- 设备：`/dev/ttyACM0`、`/dev/ttyACM1`，前置和腕部相机软链接存在。
+- 模型：v5 checkpoint（`outputs/train/v5_2310/checkpoints/012000/pretrained_model`）。
+- 数据集：`Triz1/so101_v5`。
+- 结果：策略权重加载成功，相机和机械臂连接成功，读取当前姿态，输出 6 维动作；首步触发 28.5 → 25.0 的单步限幅；3 秒内执行 78 步；dry-run 下机械臂不运动。
+- 注意：dry-run 每步打印动作，78 步 / 3 秒约 26 Hz 不是干净的控制循环 benchmark；完整 live smoke 仍需单独记录 wall Hz、p50 / p90 / p99。
+
+### 3.4 与正式评测的区别
 
 | 项目 | Smoke test | 正式评测 |
 |---|---|---|

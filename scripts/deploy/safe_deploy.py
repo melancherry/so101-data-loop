@@ -126,7 +126,7 @@ def main() -> None:
     print("当前姿态:", np.round(previous, 1).tolist())
 
     if args.home:
-        import pandas as pd, glob, os
+        import pandas as pd, glob
         d = os.path.expanduser(f"~/.cache/huggingface/lerobot/{args.dataset}")
         frames = glob.glob(f"{d}/data/chunk-*/file-*.parquet")
         first = np.stack(pd.concat([pd.read_parquet(f) for f in frames]).query("frame_index == 0")["action"].values)
