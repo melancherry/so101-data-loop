@@ -126,6 +126,38 @@ def main() -> None:
     )
     print("当前姿态:", np.round(previous, 1).tolist())
 
+    if args.check_cube:
+        import cv2
+        f = obs0.get("front")
+        if isinstance(f, np.ndarray):
+            if f.dtype != np.uint8:
+                f = (np.clip(f, 0.0, 1.0) * 255).astype(np.uint8) if f.max() <= 1.0 else f.astype(np.uint8)
+            bgr = cv2.cvtColor(f, cv2.COLOR_RGB2BGR)
+            hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+            m = cv2.inRange(hsv, (20, 120, 110), (38, 255, 255))
+            roi = np.zeros_like(m); roi[40:240, 180:480] = 255
+            m = cv2.bitwise_and(m, roi)
+            m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+            n, _, st, ct = cv2.connectedComponentsWithStats(m)
+            best = None
+            for i in range(1, n):
+                if st[i, cv2.CC_STAT_AREA] < 200: continue
+                if best is None or st[i, cv2.CC_STAT_AREA] > best[0]:
+                    best = (st[i, cv2.CC_STAT_AREA], ct[i])
+            if best is None:
+                print("⛔ 未检测到方块"); robot.disconnect(); return
+            dx, dy = best[1][0] - 306, best[1][1] - 104
+            dist = (dx*dx + dy*dy) ** 0.5
+            print(f"方块偏差 {dist:.0f} 像素 (dx={dx:+.0f}, dy={dy:+.0f})")
+            if dist > args.cube_max_offset:
+                print(f"⛔ 方块偏差 {dist:.0f} > {args.cube_max_offset:.0f}，跳过本次")
+                robot.disconnect(); return
+
+    if args.smoke_test:
+        if args.home:
+            print("smoke test 模式不执行 --home，避免驱动机械臂")
+        args.home = False
+
     if args.home:
         import pandas as pd, glob
         d = os.path.expanduser(f"~/.cache/huggingface/lerobot/{args.dataset}")
@@ -198,32 +230,6 @@ def main() -> None:
             writer.release()
             print(f"录像已保存: {args.video}")
         robot.disconnect()   # disable_torque_on_disconnect=True -> 舵机松开
-
-
-    if args.check_cube:
-        import cv2
-        f = obs0.get("front")
-        if isinstance(f, np.ndarray):
-            bgr = cv2.cvtColor(f, cv2.COLOR_RGB2BGR)
-            hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
-            m = cv2.inRange(hsv, (20, 120, 110), (38, 255, 255))
-            roi = np.zeros_like(m); roi[40:240, 180:480] = 255
-            m = cv2.bitwise_and(m, roi)
-            m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
-            n, _, st, ct = cv2.connectedComponentsWithStats(m)
-            best = None
-            for i in range(1, n):
-                if st[i, cv2.CC_STAT_AREA] < 200: continue
-                if best is None or st[i, cv2.CC_STAT_AREA] > best[0]:
-                    best = (st[i, cv2.CC_STAT_AREA], ct[i])
-            if best is None:
-                print("⛔ 未检测到方块"); robot.disconnect(); return
-            dx, dy = best[1][0] - 306, best[1][1] - 104
-            dist = (dx*dx + dy*dy) ** 0.5
-            print(f"方块偏差 {dist:.0f} 像素 (dx={dx:+.0f}, dy={dy:+.0f})")
-            if dist > args.cube_max_offset:
-                print(f"⛔ 方块偏差 {dist:.0f} > {args.cube_max_offset:.0f}，跳过本次")
-                robot.disconnect(); return
 
 if __name__ == "__main__":
     main()

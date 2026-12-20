@@ -93,22 +93,6 @@ def main() -> None:
         writer = cv2.VideoWriter(args.video, cv2.VideoWriter_fourcc(*"mp4v"), FPS, (640, 480))
         print(f"录像: {args.video}")
 
-    # ---- 归位（必须放在方块检查之前）----
-    if args.home:
-        d = os.path.expanduser(f"~/.cache/huggingface/lerobot/{args.dataset}")
-        frames = glob.glob(f"{d}/data/chunk-*/file-*.parquet")
-        first = np.stack(pd.concat([pd.read_parquet(f) for f in frames]).query("frame_index == 0")["action"].values)
-        target = np.median(first, axis=0)
-        print("归位到:", np.round(target, 1).tolist())
-        for _ in range(int(3 * FPS)):
-            previous = previous + (target - previous) * 0.08
-            robot.send_action({f"{n}.pos": float(v) for n, v in zip(JOINTS, previous)})
-            time.sleep(1.0 / FPS)
-        time.sleep(0.5)
-        obs = robot.get_observation()
-        previous = np.array([obs[f"{n}.pos"] for n in JOINTS], dtype=np.float64)
-        print("归位完成:", np.round(previous, 1).tolist())
-
     # ---- 方块位置检查 ----
     if args.check_cube:
         import cv2
@@ -137,6 +121,27 @@ def main() -> None:
             print(f"⛔ 偏差 {dist:.0f} > {args.cube_max_offset:.0f}，跳过")
             robot.disconnect()
             return
+
+    if args.smoke_test:
+        if args.home:
+            print("smoke test 模式不执行 --home，避免驱动机械臂")
+        args.home = False
+
+    # ---- 归位 ----
+    if args.home:
+        d = os.path.expanduser(f"~/.cache/huggingface/lerobot/{args.dataset}")
+        frames = glob.glob(f"{d}/data/chunk-*/file-*.parquet")
+        first = np.stack(pd.concat([pd.read_parquet(f) for f in frames]).query("frame_index == 0")["action"].values)
+        target = np.median(first, axis=0)
+        print("归位到:", np.round(target, 1).tolist())
+        for _ in range(int(3 * FPS)):
+            previous = previous + (target - previous) * 0.08
+            robot.send_action({f"{n}.pos": float(v) for n, v in zip(JOINTS, previous)})
+            time.sleep(1.0 / FPS)
+        time.sleep(0.5)
+        obs = robot.get_observation()
+        previous = np.array([obs[f"{n}.pos"] for n in JOINTS], dtype=np.float64)
+        print("归位完成:", np.round(previous, 1).tolist())
 
     def build_batch(obs_now):
         frame = {

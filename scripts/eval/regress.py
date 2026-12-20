@@ -241,6 +241,14 @@ def cmd_compare(args) -> None:
     def mode_stat(e, key):
         return sum(1 for t in e["trials"] if t["mode"] == key)
 
+    def mode_rate(e, key):
+        n = max(len(e["trials"]), 1)
+        return mode_stat(e, key) / n
+
+    def mode_cell(e, key):
+        count = mode_stat(e, key)
+        return f"{count}/{len(e['trials'])}（{count / max(len(e['trials']), 1) * 100:.0f}%）"
+
     lines = []
     lines.append(f"# 回归报告：{args.base} → {args.cand}\n")
     lines.append(f"生成时间：{dt.datetime.now():%Y-%m-%d %H:%M}\n")
@@ -276,7 +284,7 @@ def cmd_compare(args) -> None:
     lines.append("|---|---|---|")
     for key, name in (("success", "成功"), ("left_on_table", "方块留在桌面"),
                       ("in_gripper", "结束时仍在夹爪")):
-        lines.append(f"| {name} | {mode_stat(base, key)} | {mode_stat(cand, key)} |")
+        lines.append(f"| {name} | {mode_cell(base, key)} | {mode_cell(cand, key)} |")
     lines.append("")
 
     lines.append("## 5. 结论\n")
@@ -286,7 +294,7 @@ def cmd_compare(args) -> None:
     else:
         lines.append(f"- 主指标{'改善' if d_rate > 5 else ('退化' if d_rate < -5 else '基本持平')}"
                      f"：{base['rate']*100:.0f}% → {cand['rate']*100:.0f}%（{d_rate:+.0f} pp）。")
-        if d_rate > 5 and mode_stat(cand, "in_gripper") > mode_stat(base, "in_gripper"):
+        if d_rate > 5 and mode_rate(cand, "in_gripper") > mode_rate(base, "in_gripper"):
             lines.append("- ⚠️ 候选版本“结束时仍在夹爪”的占比上升，提示搬运/投放阶段可能变慢或卡住。")
         if abs(avg_c - avg_b) > 3:
             lines.append(f"- ⚠️ 平均耗时变化 {avg_c-avg_b:+.1f} s，需确认是否影响验收时限。")
