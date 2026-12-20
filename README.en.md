@@ -36,7 +36,10 @@ The task is to grasp a yellow cube and place it into a paper box. The project fo
 | Document | Purpose |
 |---|---|
 | [Project report](docs/project-report.md) | Full narrative: motivation, system, data, model, evaluation, results, and next steps |
-| [Experiment log](docs/experiment-log.md) | v3 / v4 / v5 data iterations, failure modes, and scene drift |
+| [Data collection protocol](docs/data-collection-protocol.md) | Task definition, hardware, data format, episode semantics, DAgger flow, and quality checks |
+| [Collection and experiment log](docs/collect-log.md) | Chronological record of data versions, evaluation, regression, and decisions |
+| [Experiment log](docs/experiment-log.md) | v3 / v4 / v5 data iterations, failure modes, scene drift, and video evidence checklist |
+| [Smoke test and control loop](docs/smoke-test.md) | Smoke test, control loop, current dry-run, and latency notes |
 | [Roadmap](docs/roadmap.md) | Statistics, failure modes, generalization, and automation plan |
 | [Interview guide](docs/interview-guide.md) | 30-second pitch, boundaries, common questions, and statements to avoid |
 | [Regression report](docs/regression_v4_to_v5.md) | v4-to-v5 regression comparison and scene fingerprint check |
@@ -74,7 +77,10 @@ The task is to grasp a yellow cube and place it into a paper box. The project fo
 │   └── README.md
 └── docs/
     ├── project-report.md
+    ├── data-collection-protocol.md
+    ├── collect-log.md
     ├── experiment-log.md
+    ├── smoke-test.md
     ├── roadmap.md
     ├── interview-guide.md
     ├── regression_v4_to_v5.md
@@ -164,6 +170,7 @@ Example workflows:
 3. Run a third targeted correction round for grip stability.
 4. Add object position, lighting, background, and camera-view variations.
 5. Improve automatic success detection and validate the data loop on a second manipulation task.
+6. Add success / failure rollout videos and live smoke test latency records.
 
 ## License
 
