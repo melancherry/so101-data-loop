@@ -93,7 +93,7 @@ home pose
 `scripts/collect/dagger_v2.py` 的流程：
 
 ```text
-策略自己跑
+策略执行
 -> 判断即将失败
 -> 人工接管主臂并录制纠错
 -> 结束纠错

@@ -141,7 +141,7 @@ SmolVLA 的定位是对照路线，不是当前主线。它更适合未来扩展
 - 框架：LeRobot 0.7.0
 - 数据和模型权重不公开
 
-训练由 LeRobot CLI 完成，训练脚本不在本仓库；`scripts/train/README.md` 记录了关键配置。
+训练由 LeRobot CLI 完成；仓库不包含训练脚本；`scripts/train/README.md` 记录了关键配置。
 
 ### 5.2 训练与推理的区别
 

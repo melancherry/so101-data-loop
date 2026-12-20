@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 运行 v4 策略（含 28 条纠错训练）
-# 用法：先激活你的 LeRobot 环境，再执行 ./run-v4.sh [秒数] [最大单步]
+# 用法：先激活 LeRobot 环境，再执行 ./run-v4.sh [秒数] [最大单步]
 set -u
 SECS="${1:-35}"
 STEP="${2:-12}"

@@ -2,9 +2,9 @@
 
 [English](README.en.md) | 中文
 
-本仓库是 SO-101 模仿学习项目的真机代码，包含遥操作数据、ACT / SmolVLA 部署、DAgger 采集、版本回归和实验文档。
+SO-101 模仿学习项目的真机代码，包含遥操作数据、ACT / SmolVLA 部署、DAgger 采集、版本回归和实验文档。
 
-本仓库也是作品集页面的配套代码仓库，包含代码、报告和成功 rollout 视频，但**不包含**原始数据集、模型权重或训练产物。
+作品集页面的配套代码仓库，包含代码、报告和成功 rollout 视频，但**不包含**原始数据集、模型权重或训练产物。
 
 ## 项目目标
 
@@ -115,7 +115,7 @@ ln -s /dev/v4l/by-path/<front-camera-device> camera-front
 ln -s /dev/v4l/by-path/<wrist-camera-device> camera-wrist
 ```
 
-部分脚本的默认数据集和 checkpoint 名称使用了私有 Hugging Face 命名空间（`Triz1/...`）和本地训练路径（`outputs/train/...`）。需替换为实际值。数据集和模型权重不在本仓库中。
+部分脚本的默认数据集和 checkpoint 名称使用了私有 Hugging Face 命名空间（`Triz1/...`）和本地训练路径（`outputs/train/...`）。需替换为实际值。数据集和模型权重不在公开仓库中。
 
 示例命令：
 
