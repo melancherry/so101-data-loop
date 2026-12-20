@@ -4,12 +4,13 @@
 set -u
 SECS="${1:-35}"
 STEP="${2:-12}"
-cd "$(dirname "$0")"
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$ROOT"
 
 CKPT="${CKPT:-outputs/train/v4_2109/checkpoints/012000/pretrained_model}"
 DATASET="${DATASET:-Triz1/so101_v4}"
 
-python -u safe_deploy.py \
+python -u scripts/deploy/safe_deploy.py \
   --ckpt "$CKPT" \
   --dataset "$DATASET" \
   --seconds "$SECS" --home --max-step "$STEP" \

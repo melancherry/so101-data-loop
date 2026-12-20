@@ -32,8 +32,9 @@ import cv2
 import numpy as np
 import torch
 
-LEDGER = Path(__file__).resolve().parent / "runs" / "ledger.jsonl"
-WS = str(Path(__file__).resolve().parent)
+REPO_ROOT = Path(__file__).resolve().parents[2]
+LEDGER = REPO_ROOT / "runs" / "ledger.jsonl"
+WS = str(REPO_ROOT)
 FPS = 30
 JOINTS = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper")
 PARK = np.array([18.4, -103.6, 96.3, 78.7, -96.8, 8.2], dtype=np.float64)

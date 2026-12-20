@@ -17,14 +17,14 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-WS = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PATTERN = (9, 6)          # 内角点 列×行
 SQUARE_MM = 15.0          # 格边长 mm
 ISAAC_APERTURE_MM = 20.955  # 仿真相机的 horizontalAperture
 
 
 def open_cam(name: str):
-    dev = f"{WS}/camera-{name}"
+    dev = f"{REPO_ROOT}/camera-{name}"
     cap = cv2.VideoCapture(dev, cv2.CAP_V4L2)
     cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)

@@ -35,7 +35,7 @@ from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
 from lerobot.teleoperators.so_leader import SO101Leader, SO101LeaderConfig
 from lerobot.utils.constants import OBS_IMAGES
 
-WS = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FPS = 30
 JOINTS = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper")
 TASK = "Put the yellow cube into the subway box."
@@ -115,9 +115,9 @@ def main() -> None:
     robot = SO101Follower(SO101FollowerConfig(
         port=args.port, id="my_follower",
         cameras={
-            "front": OpenCVCameraConfig(index_or_path=f"{WS}/camera-front",
+            "front": OpenCVCameraConfig(index_or_path=f"{REPO_ROOT}/camera-front",
                                         width=640, height=480, fps=FPS, fourcc="MJPG"),
-            "wrist": OpenCVCameraConfig(index_or_path=f"{WS}/camera-wrist",
+            "wrist": OpenCVCameraConfig(index_or_path=f"{REPO_ROOT}/camera-wrist",
                                         width=640, height=480, fps=FPS, fourcc="MJPG",
                                         rotation=Cv2Rotation.ROTATE_180),
         }))

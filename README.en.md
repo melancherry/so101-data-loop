@@ -2,9 +2,19 @@
 
 [中文](README.md) | English
 
-Real-robot code for the SO-101 imitation-learning project: teleoperation data, ACT / SmolVLA deployment, DAgger collection, and version regression.
+Real-robot code for the SO-101 imitation-learning project: teleoperation data, ACT / SmolVLA deployment, DAgger collection, version regression, and experiment documentation.
 
 This repository is the code companion to the portfolio page. It contains code and reports, but **not** raw datasets, model weights, training outputs, or videos.
+
+## Project Goal
+
+Build a real imitation-learning loop on a low-cost SO-101 arm:
+
+```text
+teleoperation -> dataset -> training -> checkpoint -> inference -> rollout -> evaluation
+```
+
+The task is to grasp a yellow cube and place it into a paper box. The project focuses on making policy improvement measurable and reproducible: fixed scene baseline, failure taxonomy, targeted demonstrations, and version regression.
 
 ## Results
 
@@ -17,41 +27,67 @@ This repository is the code companion to the portfolio page. It contains code an
 - Dataset: 182 episodes / 88,126 frames, 30 fps, two camera views.
 - Failure modes: grasp miss ~25%, drop during transport ~25%, placement offset ~30%, timeout ~20%.
 - Scene sensitivity: 60% in the fixed baseline; 0% after the camera moved forward by about 30% (n=20).
-- Eight defects (D1-D8) are documented in the report, including scene drift, camera device swap, master-arm hold drift, chunk-boundary jump, and unreliable automatic success detection.
-- Model comparison: ACT 51.6M / 28 ms; SmolVLA fine-tuned route 450M / 209 ms (low-cost hardware comparison).
+- Eight defects (D1-D8) are documented in the report.
+- Model comparison: ACT 51.6M / 28 ms; SmolVLA fine-tuned route 450M / 209 ms.
 - The reported 60% used operator visual judgment; automatic success detection was unreliable in this scene (D8).
 
-## What is in this repository
+## Project Materials
+
+| Document | Purpose |
+|---|---|
+| [Project report](docs/project-report.md) | Full narrative: motivation, system, data, model, evaluation, results, and next steps |
+| [Experiment log](docs/experiment-log.md) | v3 / v4 / v5 data iterations, failure modes, and scene drift |
+| [Roadmap](docs/roadmap.md) | Statistics, failure modes, generalization, and automation plan |
+| [Interview guide](docs/interview-guide.md) | 30-second pitch, boundaries, common questions, and statements to avoid |
+| [Regression report](docs/regression_v4_to_v5.md) | v4-to-v5 regression comparison and scene fingerprint check |
+| [Test report PDF](docs/SO101_test_report.pdf) | 7-page report with environment, test cases, failure modes, defects, and risks |
+| [Calibration note](configs/calibration/README.md) | SO-101 leader/follower calibration examples and restore steps |
+| [Training note](scripts/train/README.md) | LeRobot CLI training configuration and notes |
+
+## Model Routes
+
+| Route | Status | Notes |
+|---|---|---|
+| ACT | Main | 51.6M parameters, chunk size 100, used for the main real-robot experiments |
+| SmolVLA | Comparison | 450M fine-tuned route, used for model size and latency comparison on low-cost hardware |
+| Failure-driven data selection | Validated | 34 targeted DAgger demonstrations moved success from 0% to 60% |
+| Third targeted round | Planned | Focus on grip hold and placement alignment |
+
+## Repository Structure
 
 ```text
 .
-├── safe_deploy.py          # ACT deployment with software safety gate
-├── safe_deploy_vla.py      # SmolVLA deployment with safety gate
-├── eval_live.py            # online evaluation with frame capture
-├── dagger_v2.py            # DAgger correction collection
-├── regress.py              # version regression, dHash scene fingerprint, Wilson CI
-├── measure_progress.py     # intermediate metrics: approach / grasp initiation
-├── auto_calib.py           # chessboard camera calibration
-├── align-cube.py           # cube placement guide
-├── make_test_report.py     # generate the DOCX test report
-├── run-v4.sh               # example deployment workflow
-├── run-dagger-v2.sh        # example DAgger workflow
-├── calibration/            # SO-101 leader/follower calibration examples
-├── docs/
-│   ├── regression_v4_to_v5.md
-│   └── SO101_test_report.pdf
+├── README.md
+├── README.en.md
 ├── requirements.txt
 ├── LICENSE
-└── .gitignore
+├── configs/
+│   ├── README.md
+│   └── calibration/
+├── scripts/
+│   ├── calibrate/
+│   ├── collect/
+│   ├── deploy/
+│   ├── eval/
+│   └── train/
+├── notebooks/
+│   └── README.md
+└── docs/
+    ├── project-report.md
+    ├── experiment-log.md
+    ├── roadmap.md
+    ├── interview-guide.md
+    ├── regression_v4_to_v5.md
+    └── SO101_test_report.pdf
 ```
 
-## Hardware and software
+## Hardware and Software
 
 - SO-101 follower (6-DoF) + SO-101 leader for teleoperation.
 - Two OV2720 cameras: front and wrist, 640x480@30fps, MJPG.
 - LeRobot 0.7.0, ACT policy (51.6M parameters, chunk size 100), PyTorch.
 - Local inference: about 28 ms per ACT step.
-- The robot has **no hardware emergency stop**. `safe_deploy.py` provides a software safety gate (joint limits, 12-degree single-step limit, NaN checks, scene check), but it is not a certified safety system.
+- The robot has **no hardware emergency stop**. `scripts/deploy/safe_deploy.py` provides a software safety gate (joint limits, 12-degree single-step limit, NaN checks, scene check), but it is not a certified safety system.
 
 ## Quickstart
 
@@ -63,7 +99,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Create the camera links on the target machine. Replace the device paths with the actual by-path devices from `ls -l /dev/v4l/by-path/`:
+Create the camera links at the repository root. Replace the device paths with the actual by-path devices from `ls -l /dev/v4l/by-path/`:
 
 ```bash
 ln -s /dev/v4l/by-path/<front-camera-device> camera-front
@@ -75,29 +111,42 @@ Several scripts use a private Hugging Face namespace (`Triz1/...`) and local tra
 Example commands:
 
 ```bash
+# Camera calibration
+python scripts/calibrate/auto_calib.py --cam front --seconds 90
+
+# Cube placement guide
+python scripts/deploy/align-cube.py
+
 # Online evaluation
-python eval_live.py --ckpt <policy-dir> --dataset <dataset-repo> --n 20
+python scripts/eval/eval_live.py --ckpt <policy-dir> --dataset <dataset-repo> --n 20
 
 # Dry-run the deployment safety gate first
-python safe_deploy.py --ckpt <policy-dir> --dataset <dataset-repo> --dry-run
+python scripts/deploy/safe_deploy.py --ckpt <policy-dir> --dataset <dataset-repo> --dry-run
 
 # Real deployment
-python safe_deploy.py --ckpt <policy-dir> --dataset <dataset-repo> --home --check-cube
+python scripts/deploy/safe_deploy.py --ckpt <policy-dir> --dataset <dataset-repo> --home --check-cube
 
 # DAgger collection (keyboard: c = toggle correction, q = quit)
-python dagger_v2.py --keys --ckpt <policy-dir> --ref-dataset <dataset-repo> --out <new-dataset-repo>
+python scripts/collect/dagger_v2.py --keys --ckpt <policy-dir> --ref-dataset <dataset-repo> --out <new-dataset-repo>
 
 # Version regression
-python regress.py run --ckpt <policy-dir> --label v5 --n 20 --seconds 25
-python regress.py compare --base v4 --cand v5
+python scripts/eval/regress.py run --ckpt <policy-dir> --label v5 --n 20 --seconds 25
+python scripts/eval/regress.py compare --base v4 --cand v5
 
 # Generate the test report
-python make_test_report.py
+python scripts/eval/make_test_report.py
+```
+
+Example workflows:
+
+```bash
+./scripts/deploy/run-v4.sh
+./scripts/collect/run-dagger-v2.sh
 ```
 
 ## Calibration
 
-`calibration/` contains example LeRobot calibration files for a specific SO-101 pair. Calibration is machine-specific: if servos are reassembled or gears are changed, recalibrate before using it. The JSON files are reference examples, not universal calibration.
+`configs/calibration/` contains example LeRobot calibration files for a specific SO-101 pair. Calibration is machine-specific: if servos are reassembled or gears are changed, recalibrate before using it. The JSON files are reference examples, not universal calibration.
 
 ## Boundary
 
@@ -107,6 +156,14 @@ python make_test_report.py
 - The robot required manual object reset between trials.
 - This is **not production deployment** and **not SOTA**. It does not claim imitation learning is universally better than traditional control.
 - The report's 60% result was judged by an operator from recorded frames; automatic success detection was not reliable enough (D8).
+
+## Next Steps
+
+1. Increase evaluation sample size to n>=90.
+2. Compare random sampling and failure-driven sampling under the same demonstration budget.
+3. Run a third targeted correction round for grip stability.
+4. Add object position, lighting, background, and camera-view variations.
+5. Improve automatic success detection and validate the data loop on a second manipulation task.
 
 ## License
 

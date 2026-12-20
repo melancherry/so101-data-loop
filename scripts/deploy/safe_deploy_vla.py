@@ -24,6 +24,7 @@ from lerobot.policies import make_pre_post_processors
 from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy
 from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FPS = 30
 JOINTS = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper")
 # 训练数据首帧里方块中心的像素位置（由 so101_v3 统计得出）
@@ -49,8 +50,8 @@ def main() -> None:
     ap.add_argument("--task", default="put the yellow cube into the box")
     ap.add_argument("--port", default="/dev/ttyACM1")
     ap.add_argument("--id", default="my_follower")
-    ap.add_argument("--front", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "camera-front"))
-    ap.add_argument("--wrist", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "camera-wrist"))
+    ap.add_argument("--front", default=os.path.join(REPO_ROOT, "camera-front"))
+    ap.add_argument("--wrist", default=os.path.join(REPO_ROOT, "camera-wrist"))
     ap.add_argument("--seconds", type=float, default=45.0)
     ap.add_argument("--video", default="")
     ap.add_argument("--home", action="store_true")

@@ -10,7 +10,8 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "SO101_test_report.docx")
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(REPO_ROOT, "docs", "SO101_test_report.docx")
 FONT_CN = "微软雅黑"
 FONT_EN = "Consolas"
 
@@ -133,7 +134,7 @@ def main() -> None:
     doc.add_paragraph(
         "桌面场景：机械臂基座固定，纸盒置于画面下方，方块置于桌面前部中央。"
         "相机、纸盒、托盘的相对位置构成场景基线；任一偏移即视为场景变更（见第 6.2 节）。")
-    compare_scene = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "compare_scene.png")
+    compare_scene = os.path.join(REPO_ROOT, "docs", "compare_scene.png")
     if os.path.exists(compare_scene):
         doc.add_picture(compare_scene, width=Cm(16))
         cap = doc.add_paragraph("图 1　场景基线对比（左/中：有效基线；右：相机前移后的漂移场景）")

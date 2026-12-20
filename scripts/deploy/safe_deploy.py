@@ -17,6 +17,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import os
 import time
 
 import numpy as np
@@ -30,6 +31,7 @@ from lerobot.cameras.opencv import OpenCVCameraConfig
 from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
 from lerobot.utils.feature_utils import build_dataset_frame
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 JOINTS = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper")
 
 LIMIT = 165.0      # 训练数据最大 146，留出余量；超过说明策略发散
@@ -62,8 +64,8 @@ def main() -> None:
     ap.add_argument("--dataset", required=True)
     ap.add_argument("--port", default="/dev/ttyACM1")
     ap.add_argument("--id", default="my_follower")
-    ap.add_argument("--front", default="camera-front")
-    ap.add_argument("--wrist", default="camera-wrist")
+    ap.add_argument("--front", default=os.path.join(REPO_ROOT, "camera-front"))
+    ap.add_argument("--wrist", default=os.path.join(REPO_ROOT, "camera-wrist"))
     ap.add_argument("--seconds", type=float, default=60.0)  # 默认 60 秒，策略执行比演示慢
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--video", default="", help="把 front 相机画面录成 mp4")

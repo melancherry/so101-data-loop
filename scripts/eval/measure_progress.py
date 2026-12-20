@@ -23,7 +23,7 @@ from lerobot.policies.act.modeling_act import ACTPolicy
 from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
 from lerobot.utils.constants import OBS_IMAGES
 
-WS = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FPS = 30
 JOINTS = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper")
 NEAR_AREA = 3500.0     # 方块在腕部画面里的面积阈值（越大越近）
@@ -63,9 +63,9 @@ def main() -> None:
     robot = SO101Follower(SO101FollowerConfig(
         port="/dev/ttyACM1", id="my_follower",
         cameras={
-            "front": OpenCVCameraConfig(index_or_path=f"{WS}/camera-front",
+            "front": OpenCVCameraConfig(index_or_path=f"{REPO_ROOT}/camera-front",
                                         width=640, height=480, fps=FPS, fourcc="MJPG"),
-            "wrist": OpenCVCameraConfig(index_or_path=f"{WS}/camera-wrist",
+            "wrist": OpenCVCameraConfig(index_or_path=f"{REPO_ROOT}/camera-wrist",
                                         width=640, height=480, fps=FPS, fourcc="MJPG",
                                         rotation=Cv2Rotation.ROTATE_180),
         }))

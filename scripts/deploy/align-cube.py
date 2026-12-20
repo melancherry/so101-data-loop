@@ -12,7 +12,8 @@ import cv2
 import numpy as np
 from PIL import Image, ImageTk
 
-DEVICE = os.environ.get("CAM_DEVICE", "camera-front")
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DEVICE = os.environ.get("CAM_DEVICE", os.path.join(REPO_ROOT, "camera-front"))
 TARGET = (349, 109)      # 训练参考帧里方块中心的像素坐标
 RADIUS = 26
 
