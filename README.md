@@ -4,7 +4,7 @@
 
 本仓库是 SO-101 模仿学习项目的真机代码，包含遥操作数据、ACT / SmolVLA 部署、DAgger 采集、版本回归和实验文档。
 
-本仓库也是作品集页面的配套代码仓库，包含代码和报告，但**不包含**原始数据集、模型权重、训练产物或视频。
+本仓库也是作品集页面的配套代码仓库，包含代码、报告和成功 rollout 视频，但**不包含**原始数据集、模型权重或训练产物。
 
 ## 项目目标
 
@@ -44,6 +44,7 @@ teleoperation -> dataset -> training -> checkpoint -> inference -> rollout -> ev
 | [项目指南](docs/project-guide.md) | 项目概述、关键模块、使用步骤、常见问题和边界 |
 | [回归报告](docs/regression_v4_to_v5.md) | v4 → v5 回归对比和场景指纹校验 |
 | [测试报告 PDF](docs/SO101_test_report.pdf) | 7 页测试报告，含环境、用例、失败模式、缺陷和风险清单 |
+| [成功抓取视频](docs/media/v5_grasp_success_20261220.mp4) | v5 模型完整抓取投放成功 rollout |
 | [标定说明](configs/calibration/README.md) | SO-101 主从臂标定示例和恢复方法 |
 | [训练说明](scripts/train/README.md) | LeRobot CLI 训练配置和说明 |
 
@@ -84,6 +85,8 @@ teleoperation -> dataset -> training -> checkpoint -> inference -> rollout -> ev
     ├── roadmap.md
     ├── project-guide.md
     ├── regression_v4_to_v5.md
+    ├── media/
+    │   └── v5_grasp_success_20261220.mp4
     └── SO101_test_report.pdf
 ```
 

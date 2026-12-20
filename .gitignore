@@ -38,3 +38,7 @@ Thumbs.db
 
 # Notebook checkpoints
 notebooks/.ipynb_checkpoints/
+
+# Public success rollout video
+!docs/media/
+!docs/media/*.mp4

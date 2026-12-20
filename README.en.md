@@ -4,7 +4,7 @@
 
 Real-robot code for the SO-101 imitation-learning project: teleoperation data, ACT / SmolVLA deployment, DAgger collection, version regression, and experiment documentation.
 
-This repository is the code companion to the portfolio page. It contains code and reports, but **not** raw datasets, model weights, training outputs, or videos.
+This repository is the code companion to the portfolio page. It contains code, reports, and the successful rollout video, but **not** raw datasets, model weights, or training outputs.
 
 ## Project Goal
 
@@ -44,6 +44,7 @@ The task is to grasp a yellow cube and place it into a paper box. The project fo
 | [Project guide](docs/project-guide.md) | Project overview, key modules, workflow, FAQ, and boundaries |
 | [Regression report](docs/regression_v4_to_v5.md) | v4-to-v5 regression comparison and scene fingerprint check |
 | [Test report PDF](docs/SO101_test_report.pdf) | 7-page report with environment, test cases, failure modes, defects, and risks |
+| [Successful grasp video](docs/media/v5_grasp_success_20261220.mp4) | Full successful rollout of the v5 model |
 | [Calibration note](configs/calibration/README.md) | SO-101 leader/follower calibration examples and restore steps |
 | [Training note](scripts/train/README.md) | LeRobot CLI training configuration and notes |
 
@@ -84,6 +85,8 @@ The task is to grasp a yellow cube and place it into a paper box. The project fo
     ├── roadmap.md
     ├── project-guide.md
     ├── regression_v4_to_v5.md
+    ├── media/
+    │   └── v5_grasp_success_20261220.mp4
     └── SO101_test_report.pdf
 ```
 

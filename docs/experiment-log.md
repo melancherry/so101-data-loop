@@ -38,7 +38,7 @@
 | 视频 | 内容 | 状态 | 链接 |
 |---|---|---|---|
 | Live smoke test | 5 秒真机控制循环、安全门控、动作通路 | 已录制，待上传 | `smoke_v5_live_20261220.mp4` |
-| 成功 rollout | 完整抓取、搬运、停稳、释放 | 已录制，待上传 | `v5_grasp_success_20261220.mp4` |
+| 成功 rollout | 完整抓取、搬运、停稳、释放 | 已上传 | [media/v5_grasp_success_20261220.mp4](media/v5_grasp_success_20261220.mp4) |
 | 失败 rollout | 展示真实失败并解释原因 | 已录制，待上传 | `v5_grasp_fail_20261220.mp4` |
 | 实时推理工作流 | 相机、终端、策略输出、机械臂闭环 | 待上传 | TBD |
 | DAgger 采集 | 策略失败 → 人工接管 → 保存 episode | 待上传 | TBD |
