@@ -44,6 +44,7 @@ teleoperation -> dataset -> training -> checkpoint -> inference -> rollout -> ev
 | [采集与实验日志](docs/collect-log.md) | 按时间记录数据版本、评测、回归和决策 |
 | [实验记录](docs/experiment-log.md) | v3 / v4 / v5 数据迭代、失败模式、场景漂移和视频证据清单 |
 | [训练与 checkpoint sweep](docs/training.md) | 训练预算、checkpoint 保存与评测方法 |
+| [等量数据对照实验](docs/ab-experiment.md) | 28 条随机 vs 28 条定向短纠错片段的 A/B 设计 |
 | [数据构成规范](docs/dataset-composition.md) | 完整 episode / 短纠错片段定义、三轮数据和逐条清单 |
 | [Episode manifests](manifests/README.md) | v3 / v4 / v5 逐条 episode 类型、来源、起始状态和帧数 |
 | [Smoke Test 与控制循环](docs/smoke-test.md) | smoke test、控制循环、软件 smoke test 和延迟说明 |
@@ -100,6 +101,7 @@ teleoperation -> dataset -> training -> checkpoint -> inference -> rollout -> ev
     ├── roadmap.md
     ├── project-guide.md
     ├── training.md
+    ├── ab-experiment.md
     ├── regression_v4_to_v5.md
     ├── media/
     │   └── v5_grasp_success_20261220.mp4

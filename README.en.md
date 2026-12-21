@@ -44,6 +44,7 @@ The task is to grasp a yellow cube and place it into a paper box. The project fo
 | [Collection and experiment log](docs/collect-log.md) | Chronological record of data versions, evaluation, regression, and decisions |
 | [Experiment log](docs/experiment-log.md) | v3 / v4 / v5 data iterations, failure modes, scene drift, and video evidence checklist |
 | [Training and checkpoint sweep](docs/training.md) | Training budget, checkpoint saving, and evaluation method |
+| [Equal-budget A/B experiment](docs/ab-experiment.md) | 28 random vs 28 targeted short-correction segments design |
 | [Dataset composition](docs/dataset-composition.md) | Full-episode vs short-segment definitions and per-version counts |
 | [Episode manifests](manifests/README.md) | Per-episode type, source, start state, and frame count for v3/v4/v5 |
 | [Smoke test and control loop](docs/smoke-test.md) | Smoke test, control loop, no-motion smoke test, and latency notes |
@@ -100,6 +101,7 @@ The task is to grasp a yellow cube and place it into a paper box. The project fo
     ├── roadmap.md
     ├── project-guide.md
     ├── training.md
+    ├── ab-experiment.md
     ├── regression_v4_to_v5.md
     ├── media/
     │   └── v5_grasp_success_20261220.mp4
