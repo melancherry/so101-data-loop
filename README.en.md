@@ -4,7 +4,10 @@
 
 Real-robot code for the SO-101 imitation-learning project: teleoperation data, ACT / SmolVLA deployment, DAgger collection, version regression, and experiment documentation.
 
-This repository is the code companion to the portfolio page. It contains code, reports, and the successful rollout video, but **not** raw datasets, model weights, or training outputs.
+This repository is the code companion to the portfolio page. It contains code, reports, and the successful rollout video. Raw datasets and model weights are hosted on Hugging Face, not in this repository.
+
+- Dataset: [Triz1/so101_v5](https://huggingface.co/datasets/Triz1/so101_v5)
+- Model: [Triz1/act_so101_v5](https://huggingface.co/Triz1/act_so101_v5)
 
 ## Project Goal
 
@@ -18,13 +21,14 @@ The task is to grasp a yellow cube and place it into a paper box. The project fo
 
 ## Results
 
-| Run | Data | Task success | 95% Wilson CI |
+| Run | Data composition | Task success | 95% Wilson CI |
 |---|---|---:|---:|
-| v3 | 120 episodes | 0% (0/10) | 0-28% |
-| v4 | +28 random DAgger corrections | 0% (0/10) | 0-28% |
-| v5 | +34 targeted DAgger corrections | 60% (12/20) | 39-78% |
+| v3 | 120 full episodes | 0% (0/10) | 0-28% |
+| v4 | 120 full + 28 short correction segments | 0% (0/10) | 0-28% |
+| v5 | 121 full + 61 short correction segments | 60% (12/20) | 39-78% |
 
-- Dataset: 182 episodes / 88,126 frames, 30 fps, two camera views.
+- Dataset: 182 records = 121 full episodes + 61 short correction segments; 88,126 frames (76,362 full + 11,764 segments), 30 fps, two camera views.
+- Composition and per-episode manifests: [docs/dataset-composition.md](docs/dataset-composition.md), [manifests/](manifests/README.md).
 - Failure modes: grasp miss ~25%, drop during transport ~25%, placement offset ~30%, timeout ~20%.
 - Scene sensitivity: 60% in the fixed baseline; 0% after the camera moved forward by about 30% (n=20).
 - Eight defects (D1-D8) are documented in the report.
@@ -39,6 +43,9 @@ The task is to grasp a yellow cube and place it into a paper box. The project fo
 | [Data collection protocol](docs/data-collection-protocol.md) | Task definition, hardware, data format, episode semantics, DAgger flow, and quality checks |
 | [Collection and experiment log](docs/collect-log.md) | Chronological record of data versions, evaluation, regression, and decisions |
 | [Experiment log](docs/experiment-log.md) | v3 / v4 / v5 data iterations, failure modes, scene drift, and video evidence checklist |
+| [Training and checkpoint sweep](docs/training.md) | Training budget, checkpoint saving, and evaluation method |
+| [Dataset composition](docs/dataset-composition.md) | Full-episode vs short-segment definitions and per-version counts |
+| [Episode manifests](manifests/README.md) | Per-episode type, source, start state, and frame count for v3/v4/v5 |
 | [Smoke test and control loop](docs/smoke-test.md) | Smoke test, control loop, no-motion smoke test, and latency notes |
 | [Roadmap](docs/roadmap.md) | Statistics, failure modes, generalization, and automation plan |
 | [Project guide](docs/project-guide.md) | Project overview, key modules, workflow, FAQ, and boundaries |
@@ -54,7 +61,7 @@ The task is to grasp a yellow cube and place it into a paper box. The project fo
 |---|---|---|
 | ACT | Main | 51.6M parameters, chunk size 100, used for the main real-robot experiments |
 | SmolVLA | Comparison | 450M fine-tuned route, used for model size and latency comparison on low-cost hardware |
-| Failure-driven data selection | Validated | 34 targeted DAgger demonstrations moved success from 0% to 60% |
+| Failure-driven data selection | Preliminary evidence | 34 targeted DAgger corrections moved success from 0% to 60%; no equal-budget control yet |
 | Third targeted round | Planned | Focus on grip hold and placement alignment |
 
 ## Repository Structure
@@ -74,16 +81,25 @@ The task is to grasp a yellow cube and place it into a paper box. The project fo
 │   ├── deploy/
 │   ├── eval/
 │   └── train/
+│       ├── README.md
+│       └── plot_training.py
 ├── notebooks/
 │   └── README.md
+├── manifests/
+│   ├── README.md
+│   ├── so101_v3_episodes.csv
+│   ├── so101_v4_episodes.csv
+│   └── so101_v5_episodes.csv
 └── docs/
     ├── project-report.md
+    ├── dataset-composition.md
     ├── data-collection-protocol.md
     ├── collect-log.md
     ├── experiment-log.md
     ├── smoke-test.md
     ├── roadmap.md
     ├── project-guide.md
+    ├── training.md
     ├── regression_v4_to_v5.md
     ├── media/
     │   └── v5_grasp_success_20261220.mp4

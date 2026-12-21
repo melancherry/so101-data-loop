@@ -4,7 +4,10 @@
 
 SO-101 模仿学习项目的真机代码，包含遥操作数据、ACT / SmolVLA 部署、DAgger 采集、版本回归和实验文档。
 
-作品集页面的配套代码仓库，包含代码、报告和成功 rollout 视频，但**不包含**原始数据集、模型权重或训练产物。
+作品集页面的配套代码仓库，包含代码、报告和成功 rollout 视频；原始数据集和模型权重托管在 Hugging Face，不在此仓库。
+
+- 数据集：[Triz1/so101_v5](https://huggingface.co/datasets/Triz1/so101_v5)
+- 模型：[Triz1/act_so101_v5](https://huggingface.co/Triz1/act_so101_v5)
 
 ## 项目目标
 
@@ -18,13 +21,14 @@ teleoperation -> dataset -> training -> checkpoint -> inference -> rollout -> ev
 
 ## 结果
 
-| 轮次 | 数据 | 任务成功率 | 95% Wilson 置信区间 |
+| 轮次 | 数据构成 | 任务成功率 | 95% Wilson 置信区间 |
 |---|---|---:|---:|
-| v3 | 120 集 | 0%（0/10） | 0–28% |
-| v4 | +28 条随机 DAgger 纠错 | 0%（0/10） | 0–28% |
-| v5 | +34 条定向 DAgger 纠错 | 60%（12/20） | 39–78% |
+| v3 | 120 完整 episode | 0%（0/10） | 0–28% |
+| v4 | 120 完整 + 28 短纠错片段 | 0%（0/10） | 0–28% |
+| v5 | 121 完整 + 61 短纠错片段 | 60%（12/20） | 39–78% |
 
-- 数据集：182 集 / 88,126 帧，30 fps，双相机视角。
+- 数据集：182 条记录 = 121 条完整 episode + 61 条短纠错片段；88,126 帧（完整 76,362 + 片段 11,764），30 fps，双相机视角。
+- 数据构成和逐条清单：[docs/dataset-composition.md](docs/dataset-composition.md)、[manifests/](manifests/README.md)。
 - 失败模式：夹空约 25%，搬运中掉落约 25%，投放偏移约 30%，超时未完成约 20%。
 - 场景敏感度：固定基线 60%；相机前移约 30% 后 0%（n=20）。
 - 报告记录了 8 类缺陷（D1–D8）。
@@ -39,6 +43,9 @@ teleoperation -> dataset -> training -> checkpoint -> inference -> rollout -> ev
 | [数据采集协议](docs/data-collection-protocol.md) | 任务定义、硬件配置、数据格式、episode 语义、DAgger 流程和质检 |
 | [采集与实验日志](docs/collect-log.md) | 按时间记录数据版本、评测、回归和决策 |
 | [实验记录](docs/experiment-log.md) | v3 / v4 / v5 数据迭代、失败模式、场景漂移和视频证据清单 |
+| [训练与 checkpoint sweep](docs/training.md) | 训练预算、checkpoint 保存与评测方法 |
+| [数据构成规范](docs/dataset-composition.md) | 完整 episode / 短纠错片段定义、三轮数据和逐条清单 |
+| [Episode manifests](manifests/README.md) | v3 / v4 / v5 逐条 episode 类型、来源、起始状态和帧数 |
 | [Smoke Test 与控制循环](docs/smoke-test.md) | smoke test、控制循环、软件 smoke test 和延迟说明 |
 | [下一步路线](docs/roadmap.md) | 统计、失败模式、泛化和自动化计划 |
 | [项目指南](docs/project-guide.md) | 项目概述、关键模块、使用步骤、常见问题和边界 |
@@ -54,7 +61,7 @@ teleoperation -> dataset -> training -> checkpoint -> inference -> rollout -> ev
 |---|---|---|
 | ACT | 主线 | 51.6M 参数，chunk size 100，用于主要真机实验 |
 | SmolVLA | 对照 | 450M 微调版，用于低成本硬件上的模型规模和延迟对比 |
-| 失败驱动数据选择 | 已验证 | 定向 DAgger 34 条把成功率从 0% 提升到 60% |
+| 失败驱动数据选择 | 初步证据 | 定向 DAgger 34 条把成功率从 0% 提升到 60%；尚未做等量对照 |
 | 第三轮定向纠错 | 计划 | 重点覆盖夹紧后保持和投放点对齐 |
 
 ## 仓库结构
@@ -74,16 +81,25 @@ teleoperation -> dataset -> training -> checkpoint -> inference -> rollout -> ev
 │   ├── deploy/
 │   ├── eval/
 │   └── train/
+│       ├── README.md
+│       └── plot_training.py
 ├── notebooks/
 │   └── README.md
+├── manifests/
+│   ├── README.md
+│   ├── so101_v3_episodes.csv
+│   ├── so101_v4_episodes.csv
+│   └── so101_v5_episodes.csv
 └── docs/
     ├── project-report.md
+    ├── dataset-composition.md
     ├── data-collection-protocol.md
     ├── collect-log.md
     ├── experiment-log.md
     ├── smoke-test.md
     ├── roadmap.md
     ├── project-guide.md
+    ├── training.md
     ├── regression_v4_to_v5.md
     ├── media/
     │   └── v5_grasp_success_20261220.mp4
